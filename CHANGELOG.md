@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.8.1
+
+### Security
+- `axios` minimum raised from 1.15.1 to 1.22.0, which brings in `follow-redirects` 1.16.3. This clears
+  published security advisories in the older versions, including one where custom credential headers could
+  follow a redirect to another host. The SDK's own API and behaviour are unchanged.
+- `cross-spawn` updated to 7.1.2. It is a development dependency and does not reach a consumer's install.
+
+### Migrating from 1.8.0 and earlier
+If you pass your own axios instance to `BlinkDebitClient`, the SDK uses that copy of axios, so update it in
+your project too: `npm install axios@^1.22.0`. TypeScript callers on an older axios may otherwise get a compile
+error, because axios's types differ between these versions. If you use the no-argument constructor, there is
+nothing to do.
+
 ## 1.8.0
 
 ### Added
